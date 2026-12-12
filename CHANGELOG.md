@@ -371,7 +371,7 @@ extension and an active connection.
   - **Impact**: what a change reaches beyond the model, meaning programs that may
     need recompiling, glossary entries, and the diagrams and processes the object
     appears in.
-- **File Viewer, RPG data structure.** Initialising from the first record uses the
+- **File Viewer, RPG data structure.** Initializing from the first record uses the
   first record **as shown** in the Data tab, with its filters and its sort.
 - **Tooltips everywhere.** Every button, box, tab and tick box explains what it
   does on hover, and every entry box shows an example or its default.
@@ -444,7 +444,7 @@ extension and an active connection.
 - **Navigate Server**
   - **Searching by name is much faster.** A name ending in a wildcard is looked up
     by the server. One starting with a wildcard still has to be searched for.
-  - **Listing members is faster**, read from the catalogue in one question instead
+  - **Listing members is faster**, read from the catalog in one question instead
     of asking each source file in turn.
   - **A wildcard on its own covers every library when listing objects**, the
     system's own included. Members and libraries keep to user libraries.
@@ -454,7 +454,7 @@ extension and an active connection.
   - **Attribute** is offered only where it applies.
   - **Columns that could not say anything are gone**: Attribute when listing
     members, Type and Last used date when listing libraries.
-  - **Cancelling a long search** stops the remaining libraries being asked about.
+  - **Canceling a long search** stops the remaining libraries being asked about.
   - **The results table keeps up with a long result.** Only the rows on screen are
     drawn, and a quick filter redraws once you pause typing rather than once a
     letter.
@@ -465,7 +465,7 @@ extension and an active connection.
     for its entry instead of opening and reading it, and only the rows on screen
     are drawn.
   - **Size replaces Lines**, read straight from the file.
-  - **Cancelling a scan** stops it at once and says so.
+  - **Canceling a scan** stops it at once and says so.
 - **The log**
   - **Says where a local search and a project listing spent their time.**
   - **Records what the server was asked to run.**
@@ -509,7 +509,7 @@ extension and an active connection.
   user and procedure boxes fold what you type, as the server stores it.
 - **Objects References**: the beta mark moves from the whole group to the
   individual tools still in beta.
-- **Column headings** keep initialisms in capitals: PTF, IPL, ID, ASP and the rest.
+- **Column headings** keep abbreviations in capitals: PTF, IPL, ID, ASP and the rest.
 - **Right-click menus act on the selection**, not on the row under the pointer.
   Entries that can only do one thing at a time, such as opening a source or a
   panel, appear only when one row is selected, and the ones that work on many say
@@ -599,7 +599,7 @@ extension and an active connection.
   loaded, so saving and the duplicate-ID check still see the whole file. Sorting a
   column on a file that size also went from roughly three seconds per click to
   under a fifth of a second, with the same ordering as before.
-- **Message File Editor**: loading a message file can be **cancelled**. It could
+- **Message File Editor**: loading a message file can be **canceled**. It could
   previously sit on "Loading" indefinitely with no way out if the server did not
   answer.
 - **Quick filters**: switching them off now stops them narrowing the table in the
@@ -622,7 +622,7 @@ extension and an active connection.
   and is held down until the result comes back. The panel keeps showing the
   previous result while a search runs, so there was nothing to say the click had
   landed and the natural reaction was to press again and queue another round trip.
-  The Navigate Server search is also **cancellable** now, which matters for a
+  The Navigate Server search is also **cancelable** now, which matters for a
   search across every user library.
 
 ## [1.2.0] - 2026-08-24
@@ -714,7 +714,7 @@ extension and an active connection.
   the retrieved-data grid.
 
 ### Fixed
-- **Source Search**: source files are now recognised from the database catalog
+- **Source Search**: source files are now recognized from the database catalog
   rather than guessed from the object's attribute name, so a source file whose
   attribute does not happen to say so is still found.
 - **Data Model Extractor**: a view built on another view is now classified as a
@@ -807,6 +807,6 @@ Activity Bar or from the Command Palette, and works against the server.
 ### Settings and about
 - **Tools4i Settings**: every setting the extension contributes in one searchable
   form.
-- **About Tools4i**: version, author, licence and the Code for IBM i build in use.
+- **About Tools4i**: version, author, license and the Code for IBM i build in use.
 - Site-defined column-name patterns for the personal-data scan, kept in your own
   settings.

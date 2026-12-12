@@ -64,7 +64,7 @@ sort, and the quick filters narrow them.
 |---|---|
 | **Open** | In the mode the radio above says, read-only or edit |
 | **Remove from results** | Takes the row out of this tab only |
-| **Copy member...** | To another library or source file |
+| **Copy member...** | To another library or source file. It asks before replacing a member that is already there, and the copy keeps the source type unless you type another |
 | **Copy to Library...** | |
 | **Download...** | **Member**, **File to Member** or **Library to File to Member** |
 | **Copy Name**, **Copy Name and Location**, **Copy Path** | |

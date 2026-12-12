@@ -188,9 +188,11 @@ Tools4i writes to the server, so it ships with two guards against writing to the
 wrong one. Both cover the spooled-file deploy described above, and the second one
 blocks it on production without you doing anything:
 
-- **Protected libraries**: libraries the extension must never modify. Copy,
-  rename, delete, change-text, deploys, sync writes and editor saves are all
-  blocked there, and source members from them open read-only.
+- **Protected libraries**: libraries the extension must never modify. Rename,
+  delete, change-text, deploys, sync writes and editor saves are all blocked
+  there, and source members from them open read-only. A copy is judged by the
+  library it lands in, so a source can be read out of a protected library but
+  never written into one.
 - **Production protection**: any connection whose host name or IP address is not
   in your list of development systems is treated as production. Destructive
   changes, object creation, uploads, sync writes, editor saves and deploys can

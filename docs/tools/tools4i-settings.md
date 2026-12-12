@@ -217,9 +217,14 @@ reliable marker of what came from here.
 |---|---|---|
 | **Protected Libraries** | Libraries this extension must **never modify**. Exact names and `*` wildcards, matched case-insensitively | empty |
 
-Inside a protected library the extension blocks its own copy, rename, delete and
+Inside a protected library the extension blocks its own rename, delete and
 change-text, its deploys, its sync writes and its editor saves, and source members
 open read-only.
+
+A copy is judged by where it lands, since that is the library being written to:
+reading a source out of a protected library is allowed, putting one into it is not.
+That covers both the copy of a single member and the copy of a whole selection to
+another library.
 
 This is the cheapest insurance in the product. Put production in it before you do
 anything else.
@@ -231,7 +236,7 @@ anything else.
 | **Enabled** | Turns it on. Any connection whose host name or IP is **not** listed below is treated as production | off |
 | **Development Environments** | Your **development** systems, one entry each, as the host name or IP the connection uses | empty |
 | **Block Destructive** | On production, blocks delete, rename and change-text of objects, libraries and members | on |
-| **Block Create** | Blocks creating objects and libraries by copy. Not destructive, but it still adds objects to a production system | on |
+| **Block Create** | Blocks creating objects, libraries and source members by copy. Not destructive, but it still adds objects to a production system | on |
 | **Block Uploads and Sync** | Blocks uploads from local, and every sync write | on |
 | **Block Editor Saves and Deploys** | Blocks the message file and binding directory editors from saving, and the spooled-file helper from being deployed | on |
 | **Force Members Read Only** | Opens all source members read-only. Best effort: the actual saving is handled by Code for IBM i | on |

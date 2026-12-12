@@ -104,7 +104,7 @@ want, and the arrow opens the rest.
 | **Open** | In the mode the radio says |
 | **New source...** | In the same source file |
 | **Run Action...** | Your own Code for IBM i action |
-| **Copy...** | To another library or source file |
+| **Copy...** | To another library or source file. It asks before replacing a member that is already there, and the copy keeps the source type unless you type another |
 | **Copy Name** | Name, or **Name and Location**. On a selection it becomes **Copy Names** |
 | **Download...** | **Member**, **File to Member**, or **Library to File to Member**, which is the folder depth you get |
 | **Generate Metadata** | The descriptions, types and dates that let the sources be sent back later |
