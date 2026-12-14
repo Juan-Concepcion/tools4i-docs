@@ -12,8 +12,9 @@ A suite of IBM i developer tools for Visual Studio Code, built on top of
 
 Tools4i adds the tools a day of work keeps asking for: finding objects and source,
 searching inside the code, looking at the data, modeling and documenting the database,
-managing jobs and spooled files, editing IBM i objects, and working out what a change
-would affect. From the editor, and against the server.
+managing jobs and spooled files, editing IBM i objects, running your own commands
+against what you picked, and working out what a change would affect. From the editor,
+and against the server.
 {: .fs-5 .fw-300 }
 
 [Install from the Marketplace](https://marketplace.visualstudio.com/items?itemName=tools4i.tools4i){: .btn .btn-primary }
@@ -110,11 +111,24 @@ page per panel: what it is for, how to open it, how to work it, and what it will
 ### [System]({{ site.baseurl }}/tools/system/)
 
 - [PTF Status]({{ site.baseurl }}/tools/ptf-status/)
+- [CVE Exposure]({{ site.baseurl }}/tools/cve-exposure/)
 
 ### [Users]({{ site.baseurl }}/tools/users/)
 
 - [User Info]({{ site.baseurl }}/tools/user-info/)
 - [Review Authority Failures]({{ site.baseurl }}/tools/review-authority-failures/)
+
+### [Actions]({{ site.baseurl }}/tools/actions/)
+
+- [Tools4i Actions]({{ site.baseurl }}/tools/tools4i-actions/)
+- [Import PDM Options]({{ site.baseurl }}/tools/import-pdm-options/)
+- [Import RDi Actions]({{ site.baseurl }}/tools/import-rdi-actions/)
+
+### [Filters]({{ site.baseurl }}/tools/filters/)
+
+- [Tools4i Navigate Server Filters]({{ site.baseurl }}/tools/navigate-server-filters/)
+- [Tools4i Navigate Local Filters]({{ site.baseurl }}/tools/navigate-local-filters/)
+- [Import RDi Filters]({{ site.baseurl }}/tools/import-rdi-filters/)
 
 ### [Settings]({{ site.baseurl }}/tools/settings/)
 

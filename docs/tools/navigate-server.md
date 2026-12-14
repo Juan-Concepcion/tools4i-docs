@@ -103,7 +103,7 @@ want, and the arrow opens the rest.
 |---|---|
 | **Open** | In the mode the radio says |
 | **New source...** | In the same source file |
-| **Run Action...** | Your own Code for IBM i action |
+| **Run Action...** | Your own actions, both lists at once: the Tools4i list and Code for IBM i's. Offered on a selection of rows as well as on one |
 | **Copy...** | To another library or source file. It asks before replacing a member that is already there, and the copy keeps the source type unless you type another |
 | **Copy Name** | Name, or **Name and Location**. On a selection it becomes **Copy Names** |
 | **Download...** | **Member**, **File to Member**, or **Library to File to Member**, which is the folder depth you get |
@@ -123,6 +123,7 @@ want, and the arrow opens the rest.
 | **Sync with** | **Library...** or **Local Project...** |
 | **Save library to SavF...**, **SavF Manager** | |
 | **Add Library to LibL** | |
+| **Run Action...** | The actions written for objects, which are the ones that cover a library |
 | **Copy Name**, **Delete...** | |
 
 ### On an object, by what the object is
@@ -142,13 +143,13 @@ to another panel:
 | `*QRYDFN` | **Native Query Info**, **Native Query Level Check Analyzer** |
 | `*SRVPGM` | **Programs Signatures Analyzer**, **Procedure Change Impact Analysis** |
 | `*SAVF` | **Display saved objects**, **SavF Manager** |
-| Any | **Show info**, **Object Change Impact Analysis**, **Copy to Library...**, **Save to SavF...**, **Copy Name** (**Object** or **Library/Object**), **Delete...** |
+| Any | **Show info**, **Object Change Impact Analysis**, **Run Action...**, **Copy to Library...**, **Save to SavF...**, **Copy Name** (**Object** or **Library/Object**), **Delete...** |
 
 ### With several rows selected
 
 Select with Ctrl and Shift, and the menu changes to the ones that make sense for a set:
-**Copy Names**, **Download** with the same three depths, **Generate Metadata**, **Copy
-to Library...**, **Save to SavF...**, **Delete...**.
+**Copy Names**, **Download** with the same three depths, **Generate Metadata**, **Run
+Action...**, **Copy to Library...**, **Save to SavF...**, **Delete...**.
 
 **Compare Selection** appears at **exactly two** rows, and compares them with each
 other.
@@ -158,9 +159,36 @@ other.
 A menu near the bottom or the right of the window stays on screen, measured as it opens
 so that a long option counts for its real width.
 
+## Running an action
+
+**Run Action...** offers both lists at once: Tools4i's own and the one Code for IBM i
+already had, narrowed to the ones written for what you picked. It is on a source
+member, on an object and on a library, and on a selection of any of them.
+
+On a selection, only the actions that fit **every** row are offered, so a mixed set of
+source types is left with the ones written for any type. A member whose library builds
+into another one is copied there and run on its own, exactly as it is when run alone,
+so ten rows leave the same ten objects as ten separate runs. If a copy cannot be made,
+the run stops there and names the row it stopped at rather than repeating the same
+refusal once per row left.
+
+Two rules apply to every action started from Tools4i:
+
+- **A protected library** is offered an action only when that action is marked to run
+  on protected targets.
+- **A connection treated as production** asks for confirmation before each command
+  runs, and blocks one that deletes, clears, removes, reorganizes or restores.
+
+Code for IBM i's own Run Action, in its browsers and in the editor, keeps its own
+behavior.
+
 ## Related
 
 - [Navigate Local]({{ site.baseurl }}/tools/navigate-local/), the same browser over a
   folder on this machine.
 - [Sync Local Project]({{ site.baseurl }}/tools/sync-local-project/), for sending the
   work back.
+- [Tools4i Actions]({{ site.baseurl }}/tools/tools4i-actions/), for the list Run
+  Action offers beside Code for IBM i's own.
+- [Tools4i Navigate Server Filters]({{ site.baseurl }}/tools/navigate-server-filters/),
+  for keeping the searches you run often.

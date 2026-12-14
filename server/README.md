@@ -4,6 +4,10 @@ Tools4i has no backend. It installs no library of objects, no server component,
 no exit program and no daemon. It works through the connection Code for IBM i
 already holds, using standard commands and catalogs.
 
+That stays true for the CVE check as well: where it asks your system to reach IBM,
+it is calling services IBM already ships with the operating system, and Tools4i
+creates nothing to do it.
+
 There is exactly one exception, and it is in this folder:
 [`IUDUPSP3.clle`](IUDUPSP3.clle), a 55 line CL program. It belongs to one optional
 feature that arrives switched off, so this program only ever exists on a system

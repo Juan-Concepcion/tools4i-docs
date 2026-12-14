@@ -9,6 +9,281 @@ Every version requires the
 [Code for IBM i](https://marketplace.visualstudio.com/items?itemName=HalcyonTechLtd.code-for-ibmi)
 extension and an active connection.
 
+## [1.3.1] - 2026-12-13
+
+### Fixed
+- **PTF Status says what the row limit left out.** Reaching Max rows gives the
+  number of PTFs that matched, how many products are missing from the list, and
+  what to change to see them.
+- **A profile that may not read the PTF information is told so in plain words**,
+  in the panel itself.
+- **PTF Status drops the columns that say nothing.** An empty column is not
+  drawn, and one with the same value in every row is said once above the table.
+  The export keeps them all.
+- **A refusal from the audit journal reads as a sentence.** Review Authority
+  Failures says what to check on the system, and leaves the database code and
+  the routine name in the log.
+- **A failure in a panel is recorded in the log.** Review Authority Failures,
+  Journal Viewer, SavF Manager and Procedure Change Impact Analysis write what
+  was asked for and what came back.
+- **A lookup that cannot run clears the table.** PTF Status, Review Authority
+  Failures, Journal Viewer, SavF Manager and Procedure Change Impact Analysis
+  leave no rows under the failure, and say why in the panel. An export or a copy
+  that fails leaves the list alone.
+- **Giving up on a PTF lookup stops it on the server.** The query runs in a job
+  of its own, and Cancel ends it there.
+- **An exported list carries the moment it was taken in its name.** Review
+  Authority Failures, Journal Viewer, File Viewer, SavF Manager, PTF Status and
+  Procedure Change Impact Analysis offer the file under the date and time.
+- **An exported list reads like the table it came from.** The headings in the
+  file are the ones on screen, not the names the database uses, and File Viewer
+  follows its Long names switch.
+- **The log marks as failures only what actually failed.** File Viewer deletes
+  its work file before building it, and those four refusals a run are notes.
+- **A partition with no route out to IBM says so in plain words.** The CVE check
+  made from the server names the cause and points at the local route, and keeps
+  the error itself in the log.
+- **The diagnostics log carries the query a panel runs in a job of its own**,
+  beside the small calls around it.
+- **The PTF list exports as a report as well as a spreadsheet**, and the report
+  names the system, the connection and the run.
+- **Auxiliary buttons across the panels look auxiliary.** File Viewer, Review
+  Authority Failures, Journal Viewer, PTF Status, Procedure Change Impact
+  Analysis and SavF Manager draw the quieter style for the quieter actions.
+- **Reopen panels on startup now reaches the newest panels.** Tools4i Actions,
+  Import RDi Filters, Import PDM Options, Import RDi Actions and CVE Exposure
+  follow the setting like the rest.
+- **Panels reopened at startup come back in the order they were left in.** The
+  tabs sit where you put them, and stay there from one start to the next.
+- **Copying a source member works again, and asks before it replaces one.** The
+  copy keeps the source type unless you type another, and the library it lands
+  in is checked against your protected list first.
+- **Copy to library checks where the members are going.** The destination is
+  weighed against your protected libraries and production connections before
+  anything is copied.
+- **A prefilled library list keeps your current library.** Object Change Impact
+  Analysis, Procedure Change Impact Analysis, Object & Sources and Sync with
+  Library offer it in the position it holds in the list. Sync with Library
+  leaves out the library you picked to compare.
+- **Library Compile Order offers your own libraries, not the system's.** Opened
+  from a library, its reference list carries the user portion, and the current
+  library with it.
+- **Searching source for several words works on any system**, whatever character
+  set it runs in. The connection is asked once which locale lets a search
+  through, and that one is used from then on.
+- **A regular expression runs where it can be carried faithfully**, and says so
+  where it cannot.
+- **Open Source knows what it is opening again.** Across the analysis panels a
+  member opens with its source type, and File Impact and Level Check say when
+  the source an object names is no longer there.
+- **A source folder records the width of the whole record**, the sequence number
+  and the date included. A folder written by an earlier version shows the
+  difference in Compare and Sync until you take the server value.
+- **Run Action from an analysis offers the right actions again.** File Impact
+  and Level Check read the source type from the system, and offer the actions
+  written for it.
+- **A member compiled into another library keeps its full lines.** The copy is
+  made at the full record width of the original.
+
+### Added
+- **CVE Exposure, a new panel under System.** It takes the vulnerabilities IBM
+  published for your release and says of each one whether the fix is in force
+  here, missing, not applicable, or beyond telling. Every row carries its reason
+  and a link to IBM's own bulletin.
+- **A superseded PTF counts as the fix being in force**, and a PTF group is
+  judged by the level actually installed.
+- **The catalog is downloaded once and reused for every server.** Partitions
+  checked against the same snapshot can be compared, and nothing is read until a
+  button is pressed.
+- **Reaching IBM for that catalog is the only part of Tools4i that leaves your
+  network, and it is off until you turn it on.** Nothing about your system is
+  sent, and the one address it uses sits in the settings for you to read.
+- **Where a workstation cannot reach the internet, the partition can be asked
+  instead.** Your system decides whether to reach IBM and where; Tools4i never
+  names an address.
+- **Where your system carries IBM's own CVE services, checking on the server
+  gives full verdicts**, judged here against your PTFs by the same engine that
+  judges a downloaded catalog.
+- **Where those services are not installed, the panel says so once and names
+  them**, with the PTF group that brings them and the other way to get verdicts
+  today.
+- **How far back to ask for is yours to set, and to change for one run.** Six
+  months to start with, shown in the panel beside the button.
+- **That request runs in a job of its own, and Stop waiting ends it there too.**
+  Your own connection is never the one at stake.
+- **Where the catalog is kept on your machine is yours to choose.** Point it at
+  a shared folder and one workstation downloads while the rest read.
+- **A CVE is ruled out only when this system confirms the product is absent.**
+  Where that cannot be read it stays on your list, with the reason beside it.
+- **Every CVE says which product it is about.** A Product column carries the
+  licensed program the bulletin names, and typing part of a name narrows the
+  table to it.
+- **The counts by severity filter as well as count.** Critical, High, Medium and
+  Low sit under the verdicts and work the same way.
+- **What the table shows exports as CSV or as a report**, carrying exactly the
+  rows on screen, under the date and time the check was run.
+- **The Markdown export is a report you can hand to management.** It opens with
+  every value it was built from, each one named, then the counts by status and
+  severity and what each status means.
+- **Sync Local Project uploads or downloads everything at once.** Two buttons
+  sit above the list, and they act on exactly what it shows.
+- **A project that has never been uploaded can go up in one go.** The source
+  file is created as the member goes up, and a library that is not on the server
+  is offered before anything is written to it.
+- **Open a program dump straight from the spooled file list.** A dump left
+  behind by a program that failed opens in the Dump Files Viewer from its own
+  right-click menu, with no download and no file on your disk.
+- **Bring your PDM options over.** If you keep two-character options in PDM,
+  Tools4i can read them and write them as actions, so the codes you already type
+  are on Run Action. It is one screen: say where your option file is, press Show
+  Options, and a table says what each one would become before anything is
+  written. Sort it by any heading and filter it by any column. If you do not
+  know where your options are, **Find Files** searches the system and offers
+  what it finds, saying why each one could be yours. An option that deletes
+  something arrives unticked. Import it again later and the table tells you what
+  is new, what changed in PDM, and what is already there; an action you have
+  edited by hand is never overwritten. Open it from the sidebar under
+  **Actions**, from the Command Palette, or from Run Action itself when nothing
+  fits the row you picked. Everything an import writes goes into Tools4i's own
+  list, so afterwards it is all together in **Tools4i Actions**, and the Code
+  for IBM i list is left exactly as it was. An option an earlier build put in
+  that list comes back as changed, with a note saying it moves, so importing it
+  again brings it over. The cost of that is worth stating: an imported option is
+  offered by Run Action started from Tools4i, the editor and a local source
+  included, and not by Code for IBM i's own browsers.
+- **And the actions you kept in RDi.** **Import RDi Actions** reads the user
+  actions and compile commands out of an RDi workspace and writes them as
+  actions here. Same screen, same table, same Import button as the PDM one: say
+  which workspace, press Show RDi actions, and nothing is written until you tick
+  and press Import. **Find RDi workspaces** looks under your home folder and
+  offers what it finds, and Browse takes you to one it missed. What RDi knows
+  comes over with each action: the types it is offered on, read from your own
+  named types, with a generic one such as `RPG*` spelled out; whether it
+  prompts, which arrives as a leading question mark; and whether it runs in
+  batch, which arrives as the submit itself. A compile command filed under
+  several source types becomes one action carrying all of them, and one marked
+  Single selection only keeps that mark. Left out with the reason: menu
+  separators, and anything that would run in a 5250 session. Arriving unticked:
+  IBM's own compile commands you never changed, and anything whose only effect
+  is on a library list. Seven of RDi's variables read its Command Execution
+  preferences rather than the selected row, so the panel shows them and writes
+  them into the commands. Your workspace is read and never written to, so RDi
+  keeps working with the same actions and you can import again after changing
+  them there.
+- **An action can run on one row at a time.** Tick **One row at a time** on the
+  form and Run Action offers it on a single row. An RDi action marked Single
+  selection only arrives with it set.
+- **Import from a workspace or from an exported file.** The RDi import takes
+  either, so a colleague's actions come over to a machine with no RDi on it.
+  Files exported by iSphere are read too.
+- **An action can be switched off without losing it.** A Tools4i action can be
+  marked **Disabled**: it stays in the list with its command, its types and its
+  name, and Run Action stops offering it. Use it for one whose command does not
+  exist on the system you work on today but does on another, or for one you want
+  out of the way for a while. It is on each row's right-click menu, on a
+  selection of rows at once, and as a box on the form. The same menu puts it
+  back.
+- **Ask the server whether your actions would run.** **Validate against the
+  server**, in the Tools4i Actions panel, checks every action in the list
+  against the system you are connected to: whether that system has the command
+  at all, and whether the command can run without a 5250 screen. Nothing is
+  changed by the check. The answers land in a **Check** column, with a line
+  saying how many of each, so you can filter that column, pick the rows and
+  disable or delete them in one go. It covers everything in the list, including
+  actions you wrote by hand. Run it again on another connection and the answers
+  are that system's. This is also why importing no longer asks the system
+  anything: those two questions are about one system, while an action list is
+  offered on all of them.
+- **Write your own actions for Run Action.** Tools4i keeps a second action list
+  of its own, and both lists appear together when you run one. What an action in
+  that list can use is four values Code for IBM i has no name for: the item
+  description, a member's change date, an object's attribute, and whether the
+  row is a member, an object or a library. Those are the values the options a
+  shop keeps in PDM tend to be built on. An action that uses one of them runs
+  once per selected row, so every row gets its own values.
+- **Manage that list from a panel.** **Tools4i Actions**, under Actions in the
+  sidebar or on the Command Palette, creates, edits, copies, renames and deletes
+  those actions one at a time, so the list no longer has to be written as JSON
+  by hand. Create sits above the table and the rest is on each row's right-click
+  menu. It manages Tools4i's list only; Code for IBM i keeps its own editor for
+  its own. The rules are deliberately the ones you already know from there: a
+  name cannot be empty or repeat within its kind, a delete asks first, and the
+  form holds the same fields. The form lists every variable available, and an
+  action using none of the four extra values says so. Click a heading to sort,
+  type under one to filter on that column, and pick several rows with Ctrl or
+  Shift to delete a batch in one go. In the command box, Ctrl+Space offers the
+  variables available for the chosen type, narrowed by what you have typed, and
+  saving refuses a command that asks for a variable the chosen type has no value
+  for. The form is a dialog over the table that asks for everything at once, and
+  nothing is written until you press Save.
+- **Run an action on the source you have open.** **Run Action** is on the
+  editor's right-click menu and in the Command Palette, and it offers both lists
+  at once: the actions you brought over from PDM next to the ones Code for IBM i
+  already had, narrowed to the ones that take the source type in front of you.
+  What happens next is what happens from Navigate Server, because it is the same
+  picker: the protected-library check, the production rule, the PDM variables,
+  and a member whose library builds elsewhere copied into the compile library
+  first. An unsaved member asks to be saved, as it always has. A local file is
+  refused rather than sent to the server: **Run Action on Local Source** is the
+  door for that.
+- **And on a whole selection.** **Run Action** is on the right-click menu of a
+  selection in Navigate Server now, for several source members, several objects
+  or several libraries, where before it was there only when exactly one row was
+  picked and a batch of ten had to be run ten times. Only the actions that fit
+  every row are offered, so a selection of mixed source types is left with the
+  ones written for any type. A member whose library builds into another one is
+  copied there and run on its own, as it already was alone: a selection of three
+  leaves the same three objects as running the three one at a time. If a copy
+  cannot be made, the run stops there and names the row it stopped at, instead
+  of repeating the same refusal once per row left.
+- **And on a local source.** **Run Action on Server**, in Navigate Local, used
+  to offer only Code for IBM i's actions. It offers both lists now, and applies
+  the rest of what Run Action applies everywhere else: the protected-library
+  check and, on a production connection, the rule that makes every line ask
+  first. The PDM variables are read once the source is on the server, so an
+  action built on a member's description or change date gets the staged member's
+  own values. The question comes before the upload: if nothing you want is
+  there, nothing has been sent. If no action takes the source type at all, it
+  says so and offers to open either list.
+- **Every search records what it chose before it runs**: the engine, how the
+  terms were combined, and the locale.
+- **Every Run Action records what it ran and where it started**: the action, the
+  member, object or library it ran on, the library a build went to, and which
+  panel or the editor it was started from. Open either with **Tools4i: Show
+  Diagnostics Log**.
+- **Report a bug from the About panel**: it opens a new issue with the build,
+  the system release, the character sets and the QShell locale already filled
+  in, and asks for the diagnostics log with a reminder to read it first, since
+  an issue is public.
+- **Run Action on an object or a library**, not only on a source member. It
+  appears on both context menus in Navigate Server, and offers the actions
+  written for objects, which is the same action that covers a library.
+- **Keep the filters you search with.** Two buttons on the filter bar, in
+  Navigate Server and in Navigate Local: one saves what is typed, the other
+  picks a saved filter, fills in the fields and searches in one step. A local
+  filter carries its project folder, so picking one opens that project as well.
+  Name them and edit them under Filters in the sidebar.
+- **Bring your RDi filters over.** **Import RDi Filters** reads the library,
+  object and member filters kept in an RDi workspace, in a file exported from
+  RDi, or in one exported by iSphere, and writes them as Navigate Server
+  filters. A table says what each one would become, and why a filter is left
+  out, before anything is written.
+
+### Changed
+- **Run Action started from Tools4i obeys the protection rules.** An action is
+  offered on a protected library only when it is marked to run on protected
+  targets. On a connection treated as production, every command asks for
+  confirmation before it runs, and one that deletes, clears, removes,
+  reorganizes or restores is blocked. Code for IBM i's own Run Action, in its
+  browsers and in the editor, is unchanged.
+- **A member that builds into another library is copied only once an action has
+  been chosen.** Canceling the list, or finding that nothing fits, now leaves
+  nothing behind.
+- **About says what the extension is talking to**, not only what it is: the
+  connection, the system release, every character set in use and the QShell
+  locale a search settled on. The rows stay on screen before a connection
+  exists, so the panel is worth a screenshot either way.
+
 ## [1.3.0] - 2026-11-01
 
 ### Added

@@ -8,6 +8,6 @@ permalink: /tools/system/
 
 # System
 
-What is installed on the system.
+What is installed on the system, and what is still open.
 
 One page per panel, in the order the side bar lists them.

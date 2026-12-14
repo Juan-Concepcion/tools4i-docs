@@ -1,15 +1,15 @@
 ---
 title: From the editor
 layout: default
-nav_order: 17
+nav_order: 19
 permalink: /tools/from-the-editor/
 ---
 
 # From the editor
 {: .no_toc }
 
-Five entries Tools4i adds to the editor's own right-click menu, so the source you are
-reading can answer its own questions without a trip to a panel.
+Six entries Tools4i adds to the editor's own right-click menu, so the source you are
+reading can answer its own questions, and be built, without a trip to a panel.
 {: .fs-5 .fw-300 }
 
 <details markdown="block">
@@ -28,6 +28,7 @@ own group, and **each one appears only when it applies**:
 
 | Entry | Appears when |
 |---|---|
+| **Run Action...** | The file open is a source member on the server and a connection is up |
 | **Extract SQL to Run** | The source is RPG or CL |
 | **Copy Source to Location...** | The file open is a source member on the server |
 | **Download Source to Local Project...** | The same |
@@ -37,6 +38,22 @@ own group, and **each one appears only when it applies**:
 So a local file shows fewer entries than a member, and the submenu for a referenced
 object only turns up once you have selected a name. Nothing is offered that would fail
 if you clicked it.
+
+## Run Action...
+
+Builds the source you are reading without going back to a browser to find it again.
+
+Both action lists are offered at once, Tools4i's own next to the ones Code for IBM i
+already had, narrowed to the ones written for the source type in front of you. What
+happens then is exactly what happens from Navigate Server, because it is the same
+picker: the protected-library check, the production rule, the PDM variables, and a
+member whose library builds elsewhere copied into the compile library first.
+
+An unsaved member asks to be saved, as it always has.
+
+A local file is refused here rather than quietly sent to the server. **Run Action on
+Server**, in [Navigate Local]({{ site.baseurl }}/tools/navigate-local/), is the door
+for that, and it stages the source into the project's library first.
 
 ## Extract SQL to Run
 
@@ -88,3 +105,5 @@ the editor can now answer by opening it.
 - [Navigate Server]({{ site.baseurl }}/tools/navigate-server/)
 - [Navigate Local]({{ site.baseurl }}/tools/navigate-local/)
 - [File Viewer]({{ site.baseurl }}/tools/file-viewer/)
+- [Tools4i Actions]({{ site.baseurl }}/tools/tools4i-actions/), for the list Run
+  Action offers beside Code for IBM i's own.

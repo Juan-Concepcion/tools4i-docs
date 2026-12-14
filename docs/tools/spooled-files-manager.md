@@ -49,6 +49,7 @@ The **download folder** beside them is where downloaded text and PDF files are s
 | Entry | What it does |
 |---|---|
 | **Open (view content)** | Reads the spooled file in the editor |
+| **Open in Dump Files Viewer** | On a program dump, opens it in the [Dump Files Viewer]({{ site.baseurl }}/tools/dump-files-viewer/) straight from here, with no download and no file left on your disk |
 | **Download as text** | To the download folder |
 | **Download as PDF...** | See below |
 | **Hold**, **Release**, **Delete** | On one file or on a selection, with the count in the label |

@@ -31,6 +31,11 @@ readable sections.
 No connection is needed to read a dump you already have, which is what makes this
 useful when somebody sends you the evidence instead of the access.
 
+With a connection, there is a shorter way in. A dump left behind by a program that
+failed is a spooled file, so **Open in Dump Files Viewer** on its row in the
+[Spooled Files Manager]({{ site.baseurl }}/tools/spooled-files-manager/) brings it
+straight here, with no download step and nothing left on your disk.
+
 ## Details
 
 The dump's own sections: program status, the statement that failed, the call stack and

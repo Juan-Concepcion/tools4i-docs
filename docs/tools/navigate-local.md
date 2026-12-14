@@ -81,7 +81,7 @@ project suit everybody.
 |---|---|
 | **Open** | In the mode the radio says |
 | **New source...** | In this project |
-| **Run Action on Server...** | Stages the source into the library the project names and runs your own action against it |
+| **Run Action on Server...** | Stages the source into the library the project names and runs your own action against it, from either list |
 | **Upload to Server (replace)...** | Straight back over the member it mirrors |
 | **Copy...** | Within the project |
 | **Copy Name** | **File Name**, **Name and Path**, or **Full path**. On a selection, **Names and Paths** |
@@ -97,9 +97,23 @@ the names. **Compare Selection** appears at exactly two rows.
 
 This is the reason to work in a folder without paying for it.
 
-The source is staged into the library the project names, and your own Code for IBM i
-action runs against it. The staging goes either into the real source file or into a
-temporary one that is cleaned up afterwards, whichever you set in the settings.
+The source is staged into the library the project names, and your own action runs
+against it. **Both action lists are offered**, Tools4i's own next to Code for IBM i's,
+narrowed to the ones that take this source type. If none of them does, it says so and
+offers to open either list. The staging goes either into the real source file or into
+a temporary one that is cleaned up afterwards, whichever you set in the settings.
+
+**The question comes before the upload.** If nothing you wanted was in the list,
+nothing has been sent to the server.
+
+The same two rules apply here as everywhere else an action is started from Tools4i:
+a protected library is offered an action only when that action is marked to run on
+protected targets, and on a connection treated as production every command asks for
+confirmation first.
+
+The values a PDM-style action reads, such as a member's description or its change
+date, are read once the source is on the server, so an action built on them gets the
+staged member's own values rather than guesses.
 
 Compile errors land in the **Problems** panel, on the local file, so the edit, compile,
 fix loop stays where you are editing.
@@ -109,3 +123,5 @@ fix loop stays where you are editing.
 - [Navigate Server]({{ site.baseurl }}/tools/navigate-server/)
 - [Upload Local Project]({{ site.baseurl }}/tools/upload-local-project/)
 - [Sync Local Project]({{ site.baseurl }}/tools/sync-local-project/)
+- [Tools4i Actions]({{ site.baseurl }}/tools/tools4i-actions/)
+- [Tools4i Navigate Local Filters]({{ site.baseurl }}/tools/navigate-local-filters/)

@@ -21,7 +21,7 @@ the server.
 
 **Read the guides:** <https://juan-concepcion.github.io/tools4i-docs/>
 
-The list below says what every tool is. The site has a page for each of the 41
+The list below says what every tool is. The site has a page for each of the 48
 panels, laid out in the same sections as the Tools4i view, plus guides that take one
 job at a time and walk it from the first click to the result: modeling an inherited
 database, working out what a change would break, reading a job log from a system you
@@ -86,8 +86,10 @@ connection at all.
   or description straight in the table, and create a new source there as well. And
   the sources don't have to travel back by hand to be built: **Run Action on
   Server** stages a local source into the library the project names and runs your
-  own Code for IBM i Action against it, either into the real source file or into a
-  temporary one that is cleaned up afterwards, whichever you set in the settings.
+  own action against it, from either list, either into the real source file or into
+  a temporary one that is cleaned up afterwards, whichever you set in the settings.
+  The question comes before the upload, so if nothing you wanted was offered,
+  nothing has been sent.
   Compile errors land in the **Problems** panel on the local file, so the
   edit, compile and fix loop stays where you are editing.
 - **Project Properties**: the libraries a piece of work belongs to, kept with the
@@ -129,7 +131,11 @@ connection at all.
   member by member, what is in sync, what differs, and what exists on only one
   side. From there send the work done locally up to the server, replacing a member
   or creating one that isn't there yet, bring server changes back down, sync
-  descriptions either way, or diff and edit both sides at once. To push a whole
+  descriptions either way, or diff and edit both sides at once. Two buttons above
+  the list send everything up or bring everything down in one go, acting on exactly
+  what the list is showing. A project that has never been uploaded can go up whole:
+  the source file is created as the members reach it, and a library that is not on
+  the server yet is offered before anything is written to it. To push a whole
   project in one operation instead of member by member, use **Upload Local
   Project**.
 - **Sync Server Library**: compare a newer project library against one or more
@@ -190,7 +196,9 @@ connection at all.
   conversion tool of your choice that you install locally and point the settings at.
 - **Dump Files Viewer**: import an ILE program dump (`QPPGMDMP`) and read it as
   details, files, indicators, variables and the raw text, with search and expand or
-  collapse. It also opens the source of the program that failed, on the statement
+  collapse. A dump still sitting in the spooled file list opens here from its own
+  right-click menu, with no download and no file left on your disk. It also opens
+  the source of the program that failed, on the statement
   it stopped at and resolved from its own library or the library list, so the dump
   and the code that produced it sit side by side. A record buffer can be read as
   the file's fields rather than as bytes, and each file the program had open can be
@@ -380,7 +388,20 @@ as a reminder.
 ### System and users
 
 - **PTF Status**: individual PTFs or whole PTF groups, filtered by ID or product,
-  with their installed status (loaded, applied, superseded) and CSV export.
+  with their installed status (loaded, applied, superseded), a CSV export and a
+  report that names the system, the connection and the run.
+- **CVE Exposure**: the vulnerabilities IBM published for the release this system
+  runs, each one judged against the PTFs the system actually has: the fix is in
+  force, it is missing, it does not apply here, or it cannot be told either way.
+  Every row carries the reason it was judged that way and a link to IBM's own
+  bulletin, a replaced PTF counts as the fix being in force, and a PTF group is
+  judged by the level installed. Counts by status and by severity sit above the
+  table and filter it. The result exports as a spreadsheet or as a report written
+  for somebody who was not there when it was run. Fetching IBM's catalog is the
+  only part of Tools4i that leaves your network and it is off until you turn it
+  on; nothing about your system is sent, and the judging afterwards happens on
+  your machine. Where a workstation may not reach the internet, the partition can
+  be asked instead.
 - **User Info**: look up a user profile by name, or several at once with a wildcard
   and pick from the matches, and read every attribute it carries in a grouped grid.
   Class and special authorities, group profile and supplemental groups, initial
@@ -393,10 +414,63 @@ as a reminder.
   noisy service users excluded, a row cap, drill-in to the authorities held on the
   object that refused the access, and CSV export.
 
+### Actions
+
+- **Tools4i Actions**: a second action list, kept by Tools4i and offered by Run
+  Action beside the one Code for IBM i keeps. What an action in this list can use
+  is four values the other has no name for: the item description, a member's
+  change date, an object's attribute, and whether the row is a member, an object
+  or a library, which are the values the two-character options a shop keeps in PDM
+  tend to be built on. The panel creates, edits, copies, renames, disables and
+  deletes them one at a time, with a sortable and filterable table, a form that
+  offers the variables each type has, and a save that refuses a command asking for
+  a variable that type cannot supply. **Validate against the server** asks the
+  system you are connected to whether it has each command at all and whether it
+  can run without a 5250 screen, puts the answers in a column, and changes
+  nothing.
+- **Import PDM Options**: the two-character options you have typed for twenty
+  years, read out of PDM and written as actions. Say where the option file is, or
+  let **Find Files** search the system and say why each candidate could be yours,
+  press Show Options, and a table says what each one would become before anything
+  is written. Only ticked rows are written, and an option that deletes something
+  arrives unticked. Import again later and the table says what is new, what
+  changed in PDM and what is already here; an action you edited by hand is never
+  overwritten.
+- **Import RDi Actions**: the user actions and compile commands from an RDi
+  workspace, or from a file exported by RDi or by iSphere, written as actions
+  here. The same screen and the same ticks as the PDM import. The types each
+  action is offered on come over with it, read from your own named types, along
+  with whether it prompts and whether it runs in batch. Menu separators and
+  anything that would need a 5250 session are left out with the reason beside
+  them. Your workspace is read and never written to.
+- **Run Action, from wherever you are**: on a source member, an object or a
+  library in Navigate Server, on a selection of any of them, on the source open in
+  the editor, and on a local source staged to the server. Both lists are offered
+  together, narrowed to what fits the row in front of you.
+
+### Filters
+
+- **Tools4i Navigate Server Filters**: the searches you run every week, kept by
+  name instead of typed again. Two buttons on the filter bar save what is typed
+  and pick a saved filter, filling in every field and searching in one step. The
+  panel names, edits and deletes them, by target: library, object or member.
+- **Tools4i Navigate Local Filters**: the same for a project folder, with one
+  addition. A local filter carries its project folder, so picking one opens that
+  project as well as narrowing the list.
+- **Import RDi Filters**: the library, object and member filters kept in an RDi
+  workspace, in a file exported from RDi, or in one exported by iSphere, written
+  as Navigate Server filters. A table says what each one would become, and why one
+  is left out, before anything is written.
+
 ### From the editor
 
 With a source member open, the editor's context menu adds:
 
+- **Run Action**: build what you are reading without going back to a browser to
+  find it. Both action lists are offered, narrowed to the source type in front of
+  you, and what happens next is what happens from Navigate Server: the
+  protected-library check, the production rule, the PDM variables, and a member
+  whose library builds elsewhere copied into the compile library first.
 - **Extract SQL to Run**: select the lines where an RPG or CL source builds its
   query and the statement opens ready to run, with the values the program supplies
   left as markers to fill in. Every line says which source line it came from. With
@@ -422,7 +496,9 @@ Run **Tools4i Settings** for a single searchable form covering every setting the
 extension contributes: spooled-file duplication, library compile-order naming, how
 a local source is staged before **Run Action on Server** and where its compile
 errors are shown, object and source reconciliation defaults, diagnostics logging,
-PDF creation, data model storage, colors and shapes, and the protections below.
+PDF creation, data model storage, colors and shapes, the CVE catalog and whether it
+may be downloaded at all, your own action and filter lists, and the protections
+below.
 Each section can go back to what Tools4i ships with **Restore defaults**, which
 also keeps that section following later improvements to those defaults. The same
 settings are available in the VS Code Settings editor by searching for
@@ -430,18 +506,26 @@ settings are available in the VS Code Settings editor by searching for
 
 **Protected libraries**: libraries the extension must never modify. Its own copy,
 rename, delete, change-text, deploys, sync writes and editor saves are blocked
-there, and their source members open read-only.
+there, and their source members open read-only. An action started from Tools4i is
+offered there only when that action is marked to run on protected targets.
 
 **Production protection**: any connection whose host name or IP is not in your
 list of development systems is treated as production. Destructive changes, object
 creation, uploads and sync writes, editor saves and deploys can each be blocked,
-and the UI shows a red production warning.
+every command an action would run asks for confirmation first and the destructive
+ones are refused, and the UI shows a red production warning.
 
 ## Privacy and security
 
-Tools4i makes no network connections of its own, carries no telemetry and needs no
-account. The only system it talks to is your own IBM i, through the connection
-Code for IBM i already holds.
+Tools4i carries no telemetry and needs no account. The only system it sends
+anything of yours to is your own IBM i, through the connection Code for IBM i
+already holds.
+
+It makes one network call of its own: downloading IBM's public catalog of security
+bulletins for the CVE Exposure panel. That is off until you turn it on, it goes to
+IBM and nowhere else, nothing about your system is sent with it, and the address it
+uses is a setting you can read first. The comparison that follows happens on your
+own machine.
 
 It installs no server component either. One optional feature, switched off until
 you turn it on, asks before compiling a 55 line CL program on your system, and

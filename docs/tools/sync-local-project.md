@@ -69,16 +69,26 @@ button labeled "replace".
 
 ## Acting on the whole set
 
-Three entries work on everything the comparison found, not on the row you are on:
+Two buttons sit above the list and work on everything it is showing, rather than on
+the row you are on:
 
-| Entry | What it does |
+| Button | What it does |
 |---|---|
-| **Upload all out-of-sync** | Sends every member that differs or is local-only |
-| **Download all out-of-sync** | Brings down every member that differs or is server-only |
-| **Re-compare this source file** | Reads that source file again, after a round of uploads |
+| **Upload all out-of-sync** | Sends up every member the list holds that differs or is local-only |
+| **Download all out-of-sync** | Brings down every member the list holds that differs or is server-only |
+
+They act on **exactly what the list shows**, so narrowing it with the filter or with
+**Only differences** first is how you aim them. **Re-compare this source file** is on
+the menu alongside, and reads a source file again after a round of uploads.
 
 Run a **Re-compare** after any bulk action. It is the only way to see that what you
 sent actually landed, rather than assuming it did.
+
+## A project that has never been uploaded
+
+The whole of it can go up in one go. The source file is created on the way, as the
+first member reaches it, and a library that is not on the server yet is offered
+before anything at all is written to it.
 
 ## Bringing a lot down at once
 

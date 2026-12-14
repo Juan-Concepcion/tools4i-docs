@@ -8,12 +8,15 @@ is missing, ask and it will be added.
 
 ## The short version
 
-- **No network connections of its own.** Nothing in the published package fetches
-  a URL, opens a socket or calls home.
+- **One outbound call, and it is off until you turn it on.** Nothing in the
+  package calls home. One optional feature downloads IBM's public catalog of
+  security bulletins, from IBM and nowhere else. It arrives switched off,
+  nothing about your system is sent when it runs, and the address it uses is a
+  setting you can read before you allow anything.
 - **No telemetry, no analytics, no account, no license check.** Nothing is
   counted, nothing is reported, and there is nothing to sign in to.
-- **One system, and it is yours.** The only machine Tools4i talks to is your own
-  IBM i, over the connection Code for IBM i already holds.
+- **One system, and it is yours.** The only machine Tools4i sends anything of
+  yours to is your own IBM i, over the connection Code for IBM i already holds.
 - **No server component.** Nothing is installed on your IBM i. One optional
   feature, switched off until you turn it on, asks before it compiles a 55 line
   CL program on your system, and
@@ -24,12 +27,47 @@ is missing, ask and it will be added.
 
 ## Network
 
-Tools4i makes no network calls of its own. The published package contains no HTTP
-or socket client of any kind: no browser fetch, no request object, no web socket,
-and no use of the platform's network modules.
+Tools4i makes one network call of its own, to one place, and it is switched off
+until you turn it on. Everything else an extension might do over the network, it
+does not do.
 
-That also means there is no update check, no configuration downloaded at startup,
-no crash reporter and no remote feature switch. When Tools4i is idle, it is idle.
+**What never happens, whatever you switch on.** There is no telemetry, no
+analytics, no update check, no configuration downloaded at startup, no crash
+reporter and no remote feature switch. Nothing about you, your system, your
+source or your use of the extension is sent anywhere, to anybody, at any time.
+When Tools4i is idle, it is idle.
+
+**The one call: IBM's public security bulletin catalog.** The CVE Exposure panel
+judges your system against the vulnerabilities IBM published for the release it
+runs, and that list of vulnerabilities is IBM's. Fetching it is the only thing
+in the product that leaves your network. Six things are worth stating about it,
+and each of them is checkable:
+
+- **It is off until you turn it on.** The setting that allows the download
+  arrives disabled. While it is, the panel downloads nothing, and the button
+  that would fetch says so.
+- **It goes to IBM and nowhere else.** The address is a setting, readable in
+  **Tools4i Settings** before you allow anything, and it is fixed rather than
+  free text.
+- **Nothing about your system is sent.** The request asks IBM for its public
+  bulletins. It carries no system name, no release, no PTF level, no user
+  profile and no identifier of any kind.
+- **It happens when you press the button.** Not on a schedule, not at startup,
+  not in the background, and not as a side effect of opening the panel.
+- **The judging is local.** The catalog is read from your own machine, your PTF
+  levels are read from your own system over the Code for IBM i connection, and
+  the verdicts are worked out between those two. Nothing is sent out to produce
+  them.
+- **Where the catalog is kept is yours to choose**, a shared folder included, so
+  a site where only one workstation may reach the internet can download there
+  once and read it everywhere else.
+
+**Asking your own system instead.** The same panel can ask your IBM i to reach
+IBM itself, through the services IBM ships for that purpose. That is your system
+making an outbound call of its own, over whatever route your network allows, and
+Tools4i never names an address for it. It runs in a database job opened for that
+request alone, you can stop waiting at any point, and where the partition has no
+route out the panel says so rather than hanging.
 
 Extension updates come from your editor's marketplace, the same way every other
 extension is updated, and not from the extension itself.
@@ -113,8 +151,8 @@ and never in an application or production library.
 ## Your data
 
 Your source, your data and your job output stay between your machine and your IBM
-i. Nothing is uploaded anywhere else, because there is nowhere else to upload it
-to.
+i. Nothing of yours is uploaded anywhere else. The one outbound call described
+above only asks IBM for a public list and sends nothing of yours with it.
 
 What Tools4i writes on your machine is what you ask it to write:
 
@@ -125,6 +163,9 @@ What Tools4i writes on your machine is what you ask it to write:
 - **Files you save from a panel**: downloaded sources, exported CSV files,
   snapshots of a job log, a job, a message queue or an analysis, data model files,
   diagram images, and spooled files you download.
+- **IBM's bulletin catalog**, if you allowed it to be downloaded. It holds IBM's
+  public data and nothing of yours, and where it is kept is a setting, so it can
+  live in a shared folder read by a whole team.
 
 Each file is written where you choose, when you press the button that writes it.
 
@@ -198,6 +239,13 @@ blocks it on production without you doing anything:
   changes, object creation, uploads, sync writes, editor saves and deploys can
   each be blocked, and the interface carries a red production warning so nobody
   works on the wrong system by accident.
+
+Running your own commands is covered by both. An action started from Tools4i is
+offered on a protected library only when that action is marked to run on
+protected targets, and on a connection treated as production every command it
+would run asks for confirmation first, with the ones that delete, clear, remove,
+reorganize or restore blocked outright. Code for IBM i's own Run Action, in its
+browsers and in its editor, keeps its own behavior.
 
 Both are configured in **Tools4i Settings**.
 

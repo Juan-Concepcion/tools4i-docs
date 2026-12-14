@@ -9,7 +9,7 @@ permalink: /tools/tools4i-settings/
 # Tools4i Settings
 {: .no_toc }
 
-Every setting the extension contributes, in one searchable form: 79 of them across 15
+Every setting the extension contributes, in one searchable form: 87 of them across 18
 sections. This page goes through all of them, section by section.
 {: .fs-5 .fw-300 }
 
@@ -45,7 +45,7 @@ in the VS Code settings editor, filtered to this extension.
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Restore Panels** | Reopens the Tools4i panels that were open when VS Code closed. Most come back **empty**: every panel is a live view over a connection, and the library, file or job that was in it is not recorded anywhere a restore could read | off |
+| **Restore Panels** | Reopens the Tools4i panels that were open when VS Code closed, in the order the tabs were left in. Most come back **empty**: every panel is a live view over a connection, and the library, file or job that was in it is not recorded anywhere a restore could read | off |
 | **Open View** | Opens the Tools4i view in the Activity Bar at startup, whether or not it was open when you closed. Off, VS Code decides | off |
 
 ## Duplicate Spooled File
@@ -123,6 +123,40 @@ so a rule can never hide something without saying so.
 | Setting | What it does | Default |
 |---|---|---|
 | **Exclude Users** | The current users left out of the result: the service profiles that fail authority checks all day. Editable per run in the panel | `QTMHHTTP` |
+
+## CVE Exposure
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Allow Download Bulletin Catalog** | Lets the panel download IBM's public catalog of security bulletins. **This is the only part of Tools4i that reaches outside your network, and it is off until you turn it on.** It goes to IBM and nowhere else, and nothing about your system is sent | off |
+| **Index Url** | Where the catalog is downloaded from. Shown so you can read it before allowing anything, and fixed, because the format behind that address is IBM's | IBM's own address |
+| **Catalog Folder** | Where the downloaded catalog is kept and looked for on this machine. Blank uses Tools4i's own storage. Point it at a shared folder and one workstation downloads while the rest read | blank |
+| **Stale After Days** | How old the catalog may get before the panel warns rather than simply saying its age. Counted from the day IBM last changed it, not the day you downloaded it | 14 |
+| **Server History Days** | How far back to ask for when the server is the one asking IBM. The panel offers this as the starting value and you can change it for a single run | 180 |
+| **Server Timeout Seconds** | How long to wait for the system's own service when resolving on the server. That call runs in a job opened for it alone, so stopping it leaves your connection untouched | 60 |
+
+Nothing here reads anything until you press a button in the panel, and the download
+switch is the only one of the six that matters before you have.
+
+## Actions
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Actions** | The action list Tools4i keeps of its own, offered by Run Action beside the one Code for IBM i keeps | empty |
+
+It is a list rather than a value, and the place to work on it is
+[Tools4i Actions]({{ site.baseurl }}/tools/tools4i-actions/), which creates, edits,
+copies, renames, disables and deletes the entries one at a time. It is here as well
+because everything the extension contributes is here.
+
+## Filters
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Filters** | The saved filters of the two browsers, each one knowing which filter bar it belongs to | empty |
+
+The same applies: they are kept under **Filters** in the side bar, and saved straight
+from the filter bar with the button beside Find.
 
 ## Data Model
 
@@ -226,6 +260,9 @@ reading a source out of a protected library is allowed, putting one into it is n
 That covers both the copy of a single member and the copy of a whole selection to
 another library.
 
+An action started from Tools4i is held to the same rule: it is offered on a protected
+library only when that action is marked to run on protected targets.
+
 This is the cheapest insurance in the product. Put production in it before you do
 anything else.
 
@@ -244,6 +281,13 @@ anything else.
 The list is of **development** systems, not production ones, on purpose: a system you
 forget to list is treated as production, which is the safe way for the mistake to go.
 
+Running an action is covered too, without a switch of its own. On a connection
+treated as production, every command an action would run asks for confirmation
+first, and one that deletes, clears, removes, reorganizes or restores is blocked
+outright. Code for IBM i's own Run Action keeps its own behavior.
+
 ## Related
 
 - [About Tools4i]({{ site.baseurl }}/tools/about-tools4i/)
+- [CVE Exposure]({{ site.baseurl }}/tools/cve-exposure/), the one feature the
+  download switch above belongs to.

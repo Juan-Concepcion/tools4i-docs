@@ -9,12 +9,32 @@ permalink: /tools/about-tools4i/
 # About Tools4i
 {: .no_toc }
 
-Version, author, license, and the Code for IBM i build it is running on.
+Version, author, license, the Code for IBM i build it is running on, and what it is
+talking to.
 {: .fs-5 .fw-300 }
 
 ## Opening it
 
 **Tools4i** in the Activity Bar, then **About Tools4i**.
+
+## What it is talking to
+
+Not only what the extension is, but what it is connected to: the connection and the
+system it reaches, the release that system runs, every character set in play, and
+the QShell locale a source search settled on.
+
+Those rows stay on screen **before a connection exists**, saying plainly that there
+is nothing to read yet, so two screenshots of this panel always have the same shape
+and can be compared line by line.
+
+## Reporting a problem from here
+
+The **Report a bug** button on the links row opens a new issue with the build, the
+system release, the character sets and the QShell locale already filled in, so a
+report does not start with four questions.
+
+It asks for the diagnostics log as well, with a reminder to read it before pasting
+it: an issue is public, and the log holds whatever your panels asked the server for.
 
 ## Why the Code for IBM i build is on there
 

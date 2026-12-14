@@ -22,7 +22,7 @@ y contra el servidor.
 **Las guías:** <https://juan-concepcion.github.io/tools4i-docs/>
 
 La lista de abajo dice qué es cada herramienta. El sitio tiene una página por cada
-uno de los 41 paneles, con las mismas secciones que la vista de Tools4i, y además
+uno de los 48 paneles, con las mismas secciones que la vista de Tools4i, y además
 guías que toman un trabajo entero y lo recorren desde el primer clic hasta el
 resultado: modelar la base de datos de una aplicación heredada, averiguar qué rompe
 un cambio antes de hacerlo, leer el registro de un trabajo de un sistema al que no
@@ -92,9 +92,11 @@ se puede volver a abrir después, en otra máquina o sin conexión alguna.
   nombre, el tipo de fuente o la descripción directamente en la tabla, y cree ahí
   mismo un fuente nuevo. Y los fuentes no tienen que volver a mano para compilarse:
   **Run Action on Server** deja el fuente local en la biblioteca que nombra el
-  proyecto y ejecuta contra él su propia Action de Code for IBM i, ya sea en el
-  archivo fuente real o en uno temporal que se limpia después, según lo que se
-  configure. Los errores de compilación aparecen en el panel **Problems** sobre el
+  proyecto y ejecuta contra él su propia acción, de cualquiera de las dos listas, ya
+  sea en el archivo fuente real o en uno temporal que se limpia después, según lo
+  que se configure. La pregunta viene antes de la subida, así que si no se ofrecía
+  nada de lo que usted quería, no se ha enviado nada. Los errores de compilación
+  aparecen en el panel **Problems** sobre el
   archivo local, de modo que el ciclo de editar, compilar y corregir se queda donde
   se está editando.
 - **Project Properties**: las bibliotecas a las que pertenece un trabajo, guardadas
@@ -141,7 +143,11 @@ se puede volver a abrir después, en otra máquina o sin conexión alguna.
   existe en un solo lado. Desde ahí, subir al servidor el trabajo hecho localmente,
   reemplazando un miembro o creando el que aún no está, bajar los cambios del
   servidor, sincronizar descripciones en cualquier sentido, o comparar y editar
-  ambos lados a la vez. Para subir un proyecto completo en una sola operación en
+  ambos lados a la vez. Dos botones encima de la lista suben todo o bajan todo de
+  una vez, actuando exactamente sobre lo que la lista muestra. Un proyecto que no se
+  ha subido nunca puede subir entero: el archivo fuente se crea según llegan los
+  miembros, y una biblioteca que todavía no está en el servidor se ofrece antes de
+  escribir nada en ella. Para subir un proyecto completo en una sola operación en
   lugar de miembro por miembro, use **Upload Local Project**.
 - **Sync Server Library**: comparar una biblioteca de proyecto más reciente contra
   una o varias bibliotecas base ordenadas, y reconciliar las diferencias.
@@ -202,7 +208,9 @@ se puede volver a abrir después, en otra máquina o sin conexión alguna.
   e indique en los ajustes.
 - **Dump Files Viewer**: importar un volcado de programa ILE (`QPPGMDMP`) y leerlo
   como detalles, archivos, indicadores, variables y el texto en crudo, con búsqueda y
-  expandir o contraer. También abre el fuente del programa que falló, en la sentencia
+  expandir o contraer. Un volcado que sigue en la lista de archivos en spool se abre
+  aquí desde su propio menú contextual, sin descarga y sin dejar ningún archivo en su
+  disco. También abre el fuente del programa que falló, en la sentencia
   donde se detuvo y resuelto desde su propia biblioteca o desde la lista de
   bibliotecas, de modo que el volcado y el código que lo produjo quedan uno junto al
   otro. Un buffer de registro puede leerse como los campos del archivo en lugar de
@@ -410,7 +418,20 @@ como beta a modo de recordatorio.
 
 - **PTF Status**: PTF individuales o grupos completos de PTF, filtrados por
   identificador o por producto, con su estado de instalación (cargado, aplicado,
-  reemplazado) y exportación a CSV.
+  reemplazado), exportación a CSV y un informe que nombra el sistema, la conexión
+  y la consulta.
+- **CVE Exposure**: las vulnerabilidades que IBM publicó para la versión que corre
+  este sistema, cada una juzgada contra los PTF que el sistema tiene de verdad: la
+  corrección está puesta, falta, no aplica aquí, o no se puede saber. Cada fila
+  lleva el motivo por el que se juzgó así y un enlace al propio boletín de IBM, un
+  PTF reemplazado cuenta como corrección puesta, y un grupo de PTF se juzga por el
+  nivel instalado. Los recuentos por estado y por severidad están encima de la
+  tabla y también la filtran. El resultado se exporta como hoja de cálculo o como
+  informe escrito para alguien que no estaba delante cuando se ejecutó. Descargar
+  el catálogo de IBM es lo único de Tools4i que sale de su red y está apagado
+  mientras usted no lo encienda; no se envía nada de su sistema, y la comparación
+  posterior ocurre en su máquina. Donde una estación de trabajo no puede salir a
+  internet, se le puede preguntar a la partición.
 - **User Info**: consultar un perfil de usuario por nombre, o varios a la vez con un
   comodín eligiendo entre las coincidencias, y leer cada atributo que lleva en una
   rejilla agrupada. Clase y autoridades especiales, perfil de grupo y grupos
@@ -425,10 +446,67 @@ como beta a modo de recordatorio.
   de filas, detalle de las autoridades que hay sobre el objeto que rechazó el acceso,
   y exportación a CSV.
 
+### Acciones
+
+- **Tools4i Actions**: una segunda lista de acciones, propia de Tools4i, que
+  **Run Action** ofrece junto a la que ya tiene Code for IBM i. Lo que una acción de
+  esta lista puede usar son cuatro valores que la otra no sabe nombrar: la
+  descripción del elemento, la fecha de cambio de un miembro, el atributo de un
+  objeto, y si la fila es un miembro, un objeto o una biblioteca, que son justo los
+  valores sobre los que suelen estar construidas las opciones de dos letras que una
+  casa guarda en PDM. El panel las crea, edita, copia, renombra, desactiva y borra
+  de una en una, con una tabla que ordena y filtra, un formulario que ofrece las
+  variables de cada tipo, y un guardado que rechaza un mandato que pide una variable
+  que ese tipo no puede dar. **Validate against the server** le pregunta al sistema
+  conectado si tiene cada mandato y si ese mandato puede ejecutarse sin una pantalla
+  5250, deja las respuestas en una columna, y no cambia nada.
+- **Import PDM Options**: las opciones de dos letras que lleva veinte años
+  tecleando, leídas de PDM y escritas como acciones. Diga dónde está el archivo de
+  opciones, o deje que **Find Files** lo busque en el sistema y explique por qué
+  cada candidato podría ser el suyo, pulse Show Options, y una tabla dice en qué se
+  convertiría cada una antes de escribir nada. Solo se escriben las filas marcadas,
+  y una opción que borra algo llega sin marcar. Importe otra vez más adelante y la
+  tabla dice qué es nuevo, qué cambió en PDM y qué ya está aquí; una acción que
+  usted haya editado a mano no se sobrescribe nunca.
+- **Import RDi Actions**: las acciones de usuario y los mandatos de compilación de
+  un espacio de trabajo de RDi, o de un archivo exportado por RDi o por iSphere,
+  escritos aquí como acciones. La misma pantalla y las mismas marcas que la
+  importación de PDM. Los tipos en los que se ofrece cada acción vienen con ella,
+  leídos de sus propios tipos con nombre, junto con si pide confirmación y si se
+  ejecuta en lotes. Los separadores de menú y todo lo que necesitaría una sesión
+  5250 se quedan fuera con el motivo al lado. Su espacio de trabajo se lee y nunca
+  se escribe.
+- **Run Action, desde donde esté**: sobre un miembro fuente, un objeto o una
+  biblioteca en Navigate Server, sobre una selección de cualquiera de ellos, sobre
+  el fuente abierto en el editor, y sobre un fuente local llevado al servidor. Las
+  dos listas se ofrecen juntas, reducidas a lo que encaja con la fila que tiene
+  delante.
+
+### Filtros
+
+- **Tools4i Navigate Server Filters**: las búsquedas que repite cada semana,
+  guardadas con nombre en vez de tecleadas otra vez. Dos botones en la barra de
+  filtros guardan lo que hay escrito y eligen un filtro guardado, rellenando todos
+  los campos y buscando en un solo paso. El panel los nombra, los edita y los borra,
+  por destino: biblioteca, objeto o miembro.
+- **Tools4i Navigate Local Filters**: lo mismo para una carpeta de proyecto, con un
+  añadido. Un filtro local lleva consigo su carpeta de proyecto, así que elegirlo
+  abre también ese proyecto.
+- **Import RDi Filters**: los filtros de biblioteca, objeto y miembro guardados en
+  un espacio de trabajo de RDi, en un archivo exportado desde RDi o en uno exportado
+  por iSphere, escritos como filtros de Navigate Server. Una tabla dice en qué se
+  convertiría cada uno, y por qué alguno se queda fuera, antes de escribir nada.
+
 ### Desde el editor
 
 Con un miembro fuente abierto, el menú contextual del editor añade:
 
+- **Run Action**: compilar lo que está leyendo sin volver a un navegador a buscarlo.
+  Se ofrecen las dos listas de acciones, reducidas al tipo de fuente que tiene
+  delante, y lo que pasa después es lo que pasa desde Navigate Server: la
+  comprobación de bibliotecas protegidas, la regla de producción, las variables de
+  PDM, y un miembro cuya biblioteca compila en otra copiado antes a la biblioteca de
+  compilación.
 - **Extract SQL to Run**: seleccionar las líneas donde un fuente RPG o CL arma su
   consulta y la sentencia se abre lista para ejecutar, con los valores que aporta el
   programa dejados como marcas que rellenar. Cada línea dice de qué línea del fuente
@@ -456,8 +534,10 @@ ajustes que aporta la extensión: duplicación de archivos en spool, convencione
 nombres para el orden de compilación, cómo se deja un fuente local en el servidor
 antes de **Run Action on Server** y dónde se muestran sus errores de compilación,
 valores por omisión de la reconciliación entre objetos y fuentes, registro de
-diagnóstico, creación de PDF, almacenamiento del modelo de datos, colores y formas, y
-las protecciones que se describen abajo. Cada sección puede volver a lo que trae
+diagnóstico, creación de PDF, almacenamiento del modelo de datos, colores y formas,
+el catálogo de CVE y si se permite descargarlo siquiera, sus propias listas de
+acciones y de filtros, y las protecciones que se describen abajo. Cada sección puede
+volver a lo que trae
 Tools4i con **Restore defaults**, que además deja esa sección siguiendo las mejoras
 que esos valores reciban más adelante. Los mismos ajustes están disponibles en el
 editor de configuración de VS Code buscando `@ext:tools4i.tools4i`.
@@ -465,19 +545,27 @@ editor de configuración de VS Code buscando `@ext:tools4i.tools4i`.
 **Bibliotecas protegidas**: bibliotecas que la extensión no debe modificar nunca. Ahí
 se bloquean sus propias operaciones de copia, renombrado, borrado, cambio de
 descripción, despliegues, escrituras de sincronización y guardados de los editores, y
-sus miembros fuente se abren en modo de solo lectura.
+sus miembros fuente se abren en modo de solo lectura. Una acción lanzada desde
+Tools4i solo se ofrece ahí si esa acción está marcada para ejecutarse sobre destinos
+protegidos.
 
 **Protección de producción**: toda conexión cuyo nombre de host o dirección IP no
 figure en su lista de sistemas de desarrollo se trata como producción. Se pueden
 bloquear los cambios destructivos, la creación de objetos, las cargas y las
-escrituras de sincronización, los guardados de los editores y los despliegues, y la
-interfaz muestra un aviso rojo de producción.
+escrituras de sincronización, los guardados de los editores y los despliegues; cada
+mandato que ejecutaría una acción pide confirmación antes, y los destructivos se
+rechazan; y la interfaz muestra un aviso rojo de producción.
 
 ## Privacidad y seguridad
 
-Tools4i no realiza ninguna conexión de red propia, no lleva telemetría y no necesita
-cuenta. El único sistema con el que habla es su propio IBM i, a través de la conexión
-que ya tiene Code for IBM i.
+Tools4i no lleva telemetría y no necesita cuenta. El único sistema al que envía algo
+suyo es su propio IBM i, a través de la conexión que ya tiene Code for IBM i.
+
+Hace una sola conexión de red propia: descargar el catálogo público de boletines de
+seguridad de IBM para el panel CVE Exposure. Está apagada mientras usted no la
+encienda, va a IBM y a ningún otro sitio, no se envía nada de su sistema con ella, y
+la dirección que usa es un ajuste que puede leer antes. La comparación posterior
+ocurre en su propia máquina.
 
 Tampoco instala ningún componente de servidor. Una sola función opcional, apagada
 mientras usted no la encienda, pregunta antes de compilar en su sistema un
