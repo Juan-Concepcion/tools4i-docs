@@ -33,6 +33,7 @@ Each guide takes one job and walks it from the first click to the result.
 | [What a change would break]({{ site.baseurl }}/guides/change-impact/) | What breaks if I change this file, or this procedure |
 | [A job log with no connection]({{ site.baseurl }}/guides/job-log/) | How do I read a job log from a system I cannot reach |
 | [A file described by its program]({{ site.baseurl }}/guides/program-described-file/) | How do I read a file whose fields live only in the program |
+| [The CVE list the auditor asked for]({{ site.baseurl }}/guides/cve-exposure/) | Is this partition exposed, and what do I hand over |
 
 ## Every panel, section by section
 

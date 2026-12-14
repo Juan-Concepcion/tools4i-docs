@@ -46,9 +46,23 @@ and each of them is checkable:
 - **It is off until you turn it on.** The setting that allows the download
   arrives disabled. While it is, the panel downloads nothing, and the button
   that would fetch says so.
-- **It goes to IBM and nowhere else.** The address is a setting, readable in
-  **Tools4i Settings** before you allow anything, and it is fixed rather than
-  free text.
+- **It goes to IBM and nowhere else.** Two addresses, both on IBM's own site,
+  and there are no others. The list of bulletins:
+
+  ```
+  https://www.ibm.com/support/pages/securityapp/api/search?q=IBM%20i
+  ```
+
+  and then each bulletin that list names, which is the same site and a page
+  anyone can open in a browser:
+
+  ```
+  https://www.ibm.com/support/pages/node/<the id the list gave>
+  ```
+
+  The first is shown in **Tools4i Settings** so you can read it before you allow
+  anything, and it is fixed rather than free text: the setting offers that one
+  value and will not take another.
 - **Nothing about your system is sent.** The request asks IBM for its public
   bulletins. It carries no system name, no release, no PTF level, no user
   profile and no identifier of any kind.
